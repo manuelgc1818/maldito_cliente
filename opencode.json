@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "skills": [".opencode/skills"],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "enabled": true
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp"],
+        "enabled": true,
+        "timeout": 30000
+      }
+    }
+  },
+  "plugins": [
+    "./.opencode/plugins/activity-logger.ts",
+    "./.opencode/plugins/project-quality-checker.ts"
+  ]
+}
